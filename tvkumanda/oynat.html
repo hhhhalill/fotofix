@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>TV Oynatıcı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:sans-serif}
+video{position:fixed;left:0;top:0;width:100%;height:100%;background:#000}
+#bilgi{position:fixed;left:3%;bottom:6%;color:#fff;font-size:28px;background:rgba(0,0,0,.6);padding:12px 20px;border-radius:10px;display:none}
+#durum{position:fixed;left:3%;top:4%;color:#ccc;font-size:22px;background:rgba(0,0,0,.6);padding:8px 14px;border-radius:8px}
+</style></head><body>
+<video id="v" autoplay playsinline></video>
+<div id="durum">Yükleniyor…</div>
+<div id="bilgi"></div>
+<script src="hls014.js"></script>
+<script>
+(function(){
+  var v=document.getElementById('v'), durum=document.getElementById('durum'), bilgi=document.getElementById('bilgi'), gizle;
+  function yaz(t){durum.style.display='block';durum.innerHTML=t;}
+  function goster(t){bilgi.innerHTML=t;bilgi.style.display='block';clearTimeout(gizle);gizle=setTimeout(function(){bilgi.style.display='none';},2500);}
+  function sure(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+(m<10&&h?'0':'')+m+':'+(x<10?'0':'')+x;}
+  function param(a){var m=new RegExp('[?&]'+a+'=([^&]*)').exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g,' ')):null;}
+  var u=param('u');
+  var mse=!!(window.MediaSource||window.WebKitMediaSource);
+  var hlsVar=typeof Hls!=='undefined'&&Hls.isSupported&&Hls.isSupported();
+  if(!u){yaz('Video adresi yok. MSE: '+mse+' hls.js: '+hlsVar);return;}
+  var m3u8=/\.m3u8(\?|$)/i.test(u)||param('t')==='hls';
+  yaz('Yükleniyor… (MSE: '+(mse?'var':'yok')+', hls.js: '+(hlsVar?'var':'yok')+')');
+  if(m3u8){
+    if(hlsVar){
+      var h=new Hls({maxBufferLength:30,maxMaxBufferLength:60});
+      h.on(Hls.Events.ERROR,function(e,d){ if(d.fatal){ yaz('Hata: '+d.type+' / '+d.details); if(d.type==='networkError')h.startLoad(); else if(d.type==='mediaError')h.recoverMediaError(); } });
+      h.on(Hls.Events.MANIFEST_PARSED,function(){ v.play(); });
+      h.loadSource(u); h.attachMedia(v);
+    } else { yaz('Bu TV bu film biçimini (m3u8) oynatamıyor.'); return; }
+  } else { v.src=u; }
+  v.addEventListener('playing',function(){durum.style.display='none';});
+  v.addEventListener('waiting',function(){yaz('Yükleniyor…');});
+  v.addEventListener('error',function(){yaz('Video açılamadı ('+(v.error?v.error.code:'?')+')');});
+  function sar(s){ if(!isFinite(v.duration))return; v.currentTime=Math.max(0,Math.min(v.duration-1,v.currentTime+s)); goster((s>0?'▶▶ ':'◀◀ ')+sure(v.currentTime)+' / '+sure(v.duration)); }
+  function dur(){ if(v.paused){v.play();goster('▶ Oynat');} else {v.pause();goster('⏸ Durdu  '+sure(v.currentTime)+' / '+sure(v.duration));} }
+  document.addEventListener('keydown',function(e){
+    var k=e.keyCode;
+    if(k===13||k===415||k===19||k===463||k===179||k===32){dur();e.preventDefault();}
+    else if(k===39||k===417){sar(10);e.preventDefault();}
+    else if(k===37||k===412){sar(-10);e.preventDefault();}
+    else if(k===38){sar(60);e.preventDefault();}
+    else if(k===40){sar(-60);e.preventDefault();}
+    else if(k===413){v.pause();}
+  });
+})();
+</script></body></html>
