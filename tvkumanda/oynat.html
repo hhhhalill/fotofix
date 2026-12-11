@@ -22,7 +22,7 @@ video{position:fixed;left:0;top:0;width:100%;height:100%;background:#000}
   var mse=!!(window.MediaSource||window.WebKitMediaSource);
   var hlsVar=typeof Hls!=='undefined'&&Hls.isSupported&&Hls.isSupported();
   if(!u){yaz('Video adresi yok. MSE: '+mse+' hls.js: '+hlsVar);return;}
-  var m3u8=/\.m3u8(\?|$)/i.test(u)||param('t')==='hls';
+  var m3u8=param('t')!=='mp4'&&!/\.mp4(\?|$)/i.test(u);   // bilinmeyen tür: TV'ye asla doğrudan verme, hls.js ile aç
   yaz('Yükleniyor… (MSE: '+(mse?'var':'yok')+', hls.js: '+(hlsVar?'var':'yok')+')');
   if(m3u8){
     if(hlsVar){
