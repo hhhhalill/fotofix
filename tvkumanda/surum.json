@@ -1,8 +1,8 @@
 {
- "surum": 12,
- "ad": "2.1",
+ "surum": 13,
+ "ad": "2.2",
  "url": "https://hhhhalill.github.io/fotofix/tvkumanda/TVKumanda.apk",
- "notlar": "• Hata ve çökmeleri bulup düzeltebilmemiz için anonim kullanım ve hata bilgisi gönderimi (açılış ekranından kapatılabilir)\n• İsim, IP adresi, açılan linkler ve izlenen filmler gönderilmez",
+ "notlar": "• Yeni kumanda tasarımı: yuvarlak yön tuşu, ses ve kanal tuşları, simgeli düğmeler\n• YouTube ve Google için logolu düğmeler\n• Klavye ve Fare tek sekmede\n• TV'de Aç sekmesinde video, fare ve sayfa düğmeleri\n• Uygulama son bağlandığın TV'ye kendiliğinden bağlanır\n• Uygulamayı anlatan tanıtım ekranı (? düğmesi)",
  "enAz": 0,
  "mesaj": ""
 }
