@@ -1,8 +1,8 @@
 {
- "surum": 11,
- "ad": "2.0",
+ "surum": 12,
+ "ad": "2.1",
  "url": "https://hhhhalill.github.io/fotofix/tvkumanda/TVKumanda.apk",
- "notlar": "• Yeni açılış ekranı: Tara'ya bas, evindeki TV'leri bul, dokunup bağlan\n• Uygulama TV'ne göre ayarlanır: desteklenmeyen tuş ve menüler gizlenir\n• Samsung, LG, Sony, Philips, Panasonic, Roku ve ADB'si kapalı Android TV desteği\n• Kızılötesi (IR) ile 13 marka TV, internetsiz kullanım\n• Film sitelerindeki filmi TV'de oynatma, YouTube linklerini TV uygulamasında açma\n• Fare sekmesinde Oynat/Durdur, Tam ekran, Sessiz düğmeleri\n• Kapalı TV'yi ağdan açma",
+ "notlar": "• Hata ve çökmeleri bulup düzeltebilmemiz için anonim kullanım ve hata bilgisi gönderimi (açılış ekranından kapatılabilir)\n• İsim, IP adresi, açılan linkler ve izlenen filmler gönderilmez",
  "enAz": 0,
  "mesaj": ""
 }
