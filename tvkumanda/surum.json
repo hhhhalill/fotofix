@@ -1,8 +1,8 @@
 {
- "surum": 14,
- "ad": "2.3",
+ "surum": 15,
+ "ad": "2.4",
  "url": "https://hhhhalill.github.io/fotofix/tvkumanda/TVKumanda.apk",
- "notlar": "• Yeni: Sorun bildir — bir tuş çalışmazsa üstteki ? düğmesinden bize bildirebilirsin\n• Hataları daha iyi tespit edip düzeltebilmek için iyileştirmeler",
+ "notlar": "• Tuşa ilk basış artık kaybolmuyor (bağlantı yenilenirken basılan tuş da gönderilir)\n• Film izlerken Oynat, Tam ekran ve Sessiz düğmeleri artık her zaman videoya gidiyor\n• Tam ekran gömülü oynatıcılarda da çalışıyor\n• Ağ TV'lerinde (Vestel, Samsung, LG…) link, yazı ve film tuşları için otomatik yeniden deneme",
  "enAz": 0,
  "mesaj": ""
 }
