@@ -1,8 +1,8 @@
 {
- "surum": 15,
- "ad": "2.4",
+ "surum": 16,
+ "ad": "2.5",
  "url": "https://hhhhalill.github.io/fotofix/tvkumanda/TVKumanda.apk",
- "notlar": "• Tuşa ilk basış artık kaybolmuyor (bağlantı yenilenirken basılan tuş da gönderilir)\n• Film izlerken Oynat, Tam ekran ve Sessiz düğmeleri artık her zaman videoya gidiyor\n• Tam ekran gömülü oynatıcılarda da çalışıyor\n• Ağ TV'lerinde (Vestel, Samsung, LG…) link, yazı ve film tuşları için otomatik yeniden deneme",
+ "notlar": "• 4K filmler Android TV ve kutularda artık yeşil ekran yerine görüntüyle açılıyor\n• Akıllı TV'lerde (Vestel, Samsung, LG…) film açılırken çıkan 'One more step / Open the page' sayfası kaldırıldı\n• 4K film açılırken TV oynatamayabilirse uyarı gösteriliyor",
  "enAz": 0,
  "mesaj": ""
 }
