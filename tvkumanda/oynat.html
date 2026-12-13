@@ -45,6 +45,8 @@ video{position:fixed;left:0;top:0;width:100%;height:100%;background:#000}
     else if(k===38){sar(60);e.preventDefault();}
     else if(k===40){sar(-60);e.preventDefault();}
     else if(k===413){v.pause();}
+    else if(k===77){v.muted=!v.muted;goster(v.muted?'🔇 Sessiz':'🔊 Ses açık');}
+    else if(k===70){var d=document,fe=d.fullscreenElement||d.webkitFullscreenElement;try{if(fe)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{var x=d.documentElement;(x.requestFullscreen||x.webkitRequestFullscreen).call(x);}}catch(er){}}
   });
 })();
 </script></body></html>
