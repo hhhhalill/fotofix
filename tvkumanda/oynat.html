@@ -4,6 +4,7 @@
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:sans-serif}
 video{position:fixed;left:0;top:0;width:100%;height:100%;background:#000}
+video::cue{font-size:5.4vh;line-height:1.25;color:#fff;background:rgba(0,0,0,.55);font-family:sans-serif}
 #bilgi{position:fixed;left:3%;bottom:6%;color:#fff;font-size:28px;background:rgba(0,0,0,.6);padding:12px 20px;border-radius:10px;display:none}
 #durum{position:fixed;left:3%;top:4%;color:#ccc;font-size:22px;background:rgba(0,0,0,.6);padding:8px 14px;border-radius:8px}
 </style></head><body>
@@ -33,6 +34,27 @@ video{position:fixed;left:0;top:0;width:100%;height:100%;background:#000}
     console.log('buyuk goruntu '+en+'x'+boy);
     setTimeout(function(){ durum.style.display='none'; durum.style.fontSize=''; },15000);
   }
+  // Altyazı (s=adres): SRT ise WebVTT'ye çevir, videoya ekle ve göster
+  function srtVtt(t){ t=t.replace(/^\uFEFF/,'').replace(/\r/g,''); if(/^WEBVTT/.test(t))return t;
+    return 'WEBVTT\n\n'+t.replace(/^\d+\n(?=\d+:\d\d)/gm,'').replace(/(\d+:\d\d:\d\d),(\d+)/g,'$1.$2').replace(/\{\\[^}]*\}/g,''); }
+  function altyaziEkle(adr){
+    var x=new XMLHttpRequest(); x.open('GET',adr,true); try{x.responseType='arraybuffer';}catch(e){}
+    x.onload=function(){
+      if(x.status>=400){goster('Altyazı yüklenemedi ('+x.status+')');return;}
+      var t='';
+      try{ if(window.TextDecoder){ try{t=new TextDecoder('utf-8',{fatal:true}).decode(x.response);}catch(e){t=new TextDecoder('windows-1254').decode(x.response);} } else t=String.fromCharCode.apply(null,new Uint8Array(x.response)); }catch(e){ t=x.responseText||''; }
+      if(!/-->/.test(t)){goster('Altyazı okunamadı');return;}
+      var tr=document.createElement('track'); tr.kind='subtitles'; tr.label='Altyazı'; tr.srclang='tr'; tr['default']=true;
+      tr.src=URL.createObjectURL(new Blob([srtVtt(t)],{type:'text/vtt'})); v.appendChild(tr);
+      function ac(){ for(var i=0;i<v.textTracks.length;i++) v.textTracks[i].mode=(v.textTracks[i].label==='Altyazı')?'showing':'disabled'; }
+      tr.addEventListener('load',ac); setTimeout(ac,300); setTimeout(ac,3000);
+      goster('💬 Altyazı açık (C tuşu: kapat/aç)'); console.log('altyazi yuklendi '+t.length);
+    };
+    x.onerror=function(){goster('Altyazı yüklenemedi');console.log('altyazi hata');};
+    x.send();
+  }
+  function altyaziDegis(){ for(var i=0;i<v.textTracks.length;i++){ var k=v.textTracks[i]; if(k.label==='Altyazı'){ k.mode=k.mode==='showing'?'hidden':'showing'; goster(k.mode==='showing'?'💬 Altyazı açık':'Altyazı kapalı'); } } }
+  if(param('s')) altyaziEkle(param('s'));
   if(m3u8){
     if(hlsVar){
       var h=new Hls({maxBufferLength:30,maxMaxBufferLength:60});
@@ -55,6 +77,7 @@ video{position:fixed;left:0;top:0;width:100%;height:100%;background:#000}
     else if(k===38){sar(60);e.preventDefault();}
     else if(k===40){sar(-60);e.preventDefault();}
     else if(k===413){v.pause();}
+    else if(k===67){altyaziDegis();}
     else if(k===77){v.muted=!v.muted;goster(v.muted?'🔇 Sessiz':'🔊 Ses açık');}
     else if(k===70){var d=document,fe=d.fullscreenElement||d.webkitFullscreenElement;try{if(fe)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{var x=d.documentElement;(x.requestFullscreen||x.webkitRequestFullscreen).call(x);}}catch(er){}}
   });
