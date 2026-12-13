@@ -24,17 +24,14 @@ video{position:fixed;left:0;top:0;width:100%;height:100%;background:#000}
   if(!u){yaz('Video adresi yok. MSE: '+mse+' hls.js: '+hlsVar);return;}
   var m3u8=param('t')!=='mp4'&&!/\.mp4(\?|$)/i.test(u);   // bilinmeyen tür: TV'ye asla doğrudan verme, hls.js ile aç
   yaz('Yükleniyor… (MSE: '+(mse?'var':'yok')+', hls.js: '+(hlsVar?'var':'yok')+')');
-  // Büyük (4K) görüntü: birkaç saniyede kare çıkmazsa TV'nin oynatamadığını söyle
+  // Büyük (4K) görüntü: bazı TV'ler çözüyor ama ekrana yeşil/siyah basıyor; bu yüzden baştan haber ver
   var buyukKontrol=false;
   function buyukIzle(en,boy){
     if(buyukKontrol||!en||!boy||en*boy<=1920*1088)return; buyukKontrol=true;
-    setTimeout(function(){
-      var q=v.getVideoPlaybackQuality?v.getVideoPlaybackQuality():null;
-      var kare=q?q.totalVideoFrames:(v.webkitDecodedFrameCount||0);
-      if(kare>0&&v.currentTime>0.5)return;
-      yaz('<b style="color:#ffb74d;font-size:30px">Bu film '+(boy>=2000?'4K ':'')+'('+en+'×'+boy+') çözünürlükte.</b><br><br>Görüntü gelmiyorsa bu TV bu çözünürlüğü oynatamıyor demektir.<br>Film sitesinde daha düşük kalite (1080p / 720p) seçip tekrar dene ya da başka bir kaynak kullan.');
-      console.log('buyuk goruntu oynamiyor '+en+'x'+boy+' kare '+kare);
-    },10000);
+    yaz('<b style="color:#ffb74d;font-size:30px">Bu film '+(boy>=2000?'4K ':'')+'('+en+'×'+boy+') çözünürlükte.</b><br><br>Görüntü siyah ya da yeşil kalırsa bu TV bu çözünürlüğü oynatamıyor demektir.<br>Film sitesinde daha düşük kalite (1080p / 720p) seçip tekrar dene ya da başka bir kaynak kullan.');
+    durum.style.fontSize='24px'; durum.style.zIndex='9';
+    console.log('buyuk goruntu '+en+'x'+boy);
+    setTimeout(function(){ durum.style.display='none'; durum.style.fontSize=''; },15000);
   }
   if(m3u8){
     if(hlsVar){
