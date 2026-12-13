@@ -1,8 +1,8 @@
 {
- "surum": 16,
- "ad": "2.5",
+ "surum": 17,
+ "ad": "2.6",
  "url": "https://hhhhalill.github.io/fotofix/tvkumanda/TVKumanda.apk",
- "notlar": "• 4K filmler Android TV ve kutularda artık yeşil ekran yerine görüntüyle açılıyor\n• Akıllı TV'lerde (Vestel, Samsung, LG…) film açılırken çıkan 'One more step / Open the page' sayfası kaldırıldı\n• 4K film açılırken TV oynatamayabilirse uyarı gösteriliyor",
+ "notlar": "• Altyazı desteği: film sitesindeki altyazı artık TV'de de görünüyor (oynatıcıda altyazıyı açman yeterli)\n• Kumandada yeni 'Altyazı' düğmesi: altyazıyı kapat/aç\n• Türkçe karakterli altyazılar doğru görünüyor",
  "enAz": 0,
  "mesaj": ""
 }
