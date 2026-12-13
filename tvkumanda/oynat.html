@@ -24,15 +24,28 @@ video{position:fixed;left:0;top:0;width:100%;height:100%;background:#000}
   if(!u){yaz('Video adresi yok. MSE: '+mse+' hls.js: '+hlsVar);return;}
   var m3u8=param('t')!=='mp4'&&!/\.mp4(\?|$)/i.test(u);   // bilinmeyen tür: TV'ye asla doğrudan verme, hls.js ile aç
   yaz('Yükleniyor… (MSE: '+(mse?'var':'yok')+', hls.js: '+(hlsVar?'var':'yok')+')');
+  // Büyük (4K) görüntü: birkaç saniyede kare çıkmazsa TV'nin oynatamadığını söyle
+  var buyukKontrol=false;
+  function buyukIzle(en,boy){
+    if(buyukKontrol||!en||!boy||en*boy<=1920*1088)return; buyukKontrol=true;
+    setTimeout(function(){
+      var q=v.getVideoPlaybackQuality?v.getVideoPlaybackQuality():null;
+      var kare=q?q.totalVideoFrames:(v.webkitDecodedFrameCount||0);
+      if(kare>0&&v.currentTime>0.5)return;
+      yaz('<b style="color:#ffb74d;font-size:30px">Bu film '+(boy>=2000?'4K ':'')+'('+en+'×'+boy+') çözünürlükte.</b><br><br>Görüntü gelmiyorsa bu TV bu çözünürlüğü oynatamıyor demektir.<br>Film sitesinde daha düşük kalite (1080p / 720p) seçip tekrar dene ya da başka bir kaynak kullan.');
+      console.log('buyuk goruntu oynamiyor '+en+'x'+boy+' kare '+kare);
+    },10000);
+  }
   if(m3u8){
     if(hlsVar){
       var h=new Hls({maxBufferLength:30,maxMaxBufferLength:60});
       h.on(Hls.Events.ERROR,function(e,d){ if(d.fatal){ yaz('Hata: '+d.type+' / '+d.details+(d.response?' (kod '+d.response.code+')':'')); if(d.type==='networkError')h.startLoad(); else if(d.type==='mediaError')h.recoverMediaError(); } });
+      h.on(Hls.Events.FRAG_PARSING_INIT_SEGMENT,function(ev,dd){ try{ var t=dd.tracks&&dd.tracks.video; if(t&&t.metadata)buyukIzle(t.metadata.width,t.metadata.height); }catch(x){} });
       h.on(Hls.Events.MANIFEST_PARSED,function(){ v.play(); });
       h.loadSource(u); h.attachMedia(v);
     } else { yaz('Bu TV bu film biçimini (m3u8) oynatamıyor.'); return; }
-  } else { v.src=u; }
-  v.addEventListener('playing',function(){durum.style.display='none';});
+  } else { v.src=u; v.addEventListener('loadedmetadata',function(){ buyukIzle(v.videoWidth,v.videoHeight); }); }
+  v.addEventListener('playing',function(){ if(!/çözünürlükte/.test(durum.innerHTML)) durum.style.display='none'; });
   v.addEventListener('waiting',function(){yaz('Yükleniyor…');});
   v.addEventListener('error',function(){yaz('Video açılamadı ('+(v.error?v.error.code:'?')+')');});
   function sar(s){ if(!isFinite(v.duration))return; v.currentTime=Math.max(0,Math.min(v.duration-1,v.currentTime+s)); goster((s>0?'▶▶ ':'◀◀ ')+sure(v.currentTime)+' / '+sure(v.duration)); }
