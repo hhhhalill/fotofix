@@ -1,8 +1,8 @@
 {
- "surum": 19,
- "ad": "2.8",
+ "surum": 20,
+ "ad": "2.9",
  "url": "https://hhhhalill.github.io/fotofix/tvkumanda/TVKumanda.apk",
- "notlar": "• Tarayıcının yeni adı BrowserTurk: ana sayfada reklam engeli aç/kapat, ☰ Menü düğmesi\n• Menü: imleci en üste götürüp bir kez daha ▲\n• APK sekmesinde 'BrowserTurk'ü TV'ye kur' düğmesi — tarayıcı artık sormadan kurulmaz\n• BrowserTurk yoksa linkler TV'nin kendi tarayıcısında açılır",
+ "notlar": "• TV'deki film oynatıcısına menü: OK, ▲ ya da ▼ ile açılır\n• Menüde ses/dublaj, altyazı, kalite, ileri-geri sarma\n• Hisense (VIDAA) TV desteği",
  "enAz": 0,
  "mesaj": ""
 }
