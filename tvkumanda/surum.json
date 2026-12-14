@@ -1,8 +1,8 @@
 {
- "surum": 18,
- "ad": "2.7",
+ "surum": 19,
+ "ad": "2.8",
  "url": "https://hhhhalill.github.io/fotofix/tvkumanda/TVKumanda.apk",
- "notlar": "• Yeni TV Tarayıcı 2.1: kumanda ile gezilen ok imleci (basılı tutunca hızlanır)\n• Güçlü reklam engelleyici: reklamlar, açılır pencereler ve yönlendirmeler engellenir\n• Film sitelerinde OK ile durdur, ◀ ▶ ile 10 sn sar\n• Yer imleri ve son ziyaret edilenlerle yeni ana sayfa",
+ "notlar": "• Tarayıcının yeni adı BrowserTurk: ana sayfada reklam engeli aç/kapat, ☰ Menü düğmesi\n• Menü: imleci en üste götürüp bir kez daha ▲\n• APK sekmesinde 'BrowserTurk'ü TV'ye kur' düğmesi — tarayıcı artık sormadan kurulmaz\n• BrowserTurk yoksa linkler TV'nin kendi tarayıcısında açılır",
  "enAz": 0,
  "mesaj": ""
 }
