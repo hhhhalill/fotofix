@@ -1,8 +1,8 @@
 {
- "surum": 20,
- "ad": "2.9",
+ "surum": 21,
+ "ad": "3.0",
  "url": "https://hhhhalill.github.io/fotofix/tvkumanda/TVKumanda.apk",
- "notlar": "• TV'deki film oynatıcısına menü: OK, ▲ ya da ▼ ile açılır\n• Menüde ses/dublaj, altyazı, kalite, ileri-geri sarma\n• Hisense (VIDAA) TV desteği",
+ "notlar": "• Tara: bulunan TV'ler hemen üstte listelenir, tarama altta sürer\n• TV'de Aç sayfası sadeleşti, ekrana sığıyor\n• BrowserTurk artık Android telefonlarda da çalışır\n• Hata düzeltmeleri",
  "enAz": 0,
  "mesaj": ""
 }
